@@ -52,7 +52,7 @@ export const Funil = ({ abrir, versao }: Props) => {
           <strong style={{ color: alertas.length ? 'var(--ambar)' : undefined }}>
             {alertas.length}
           </strong>
-          <small>{alertas.length ? 'a IA parou e esperando vocês' : 'nada pendente'}</small>
+          <small>{alertas.length ? 'a IA parou e espera alguém da equipe' : 'nada pendente'}</small>
         </div>
         <div className="kpi">
           <span>Avaliações marcadas</span>
@@ -105,13 +105,15 @@ const CartaoLead = ({ lead, abrir }: { lead: Lead; abrir: (id: string) => void }
     >
       <div className="topo">
         <span className="nome">{lead.nome ?? 'Sem nome'}</span>
+      </div>
+      <div className="topo sub">
+        <span>{q.procedimento ?? 'procedimento ?'}</span>
         {lead.valorOrcamentoCentavos !== null ? (
           <span className="valor">{formatarReais(lead.valorOrcamentoCentavos)}</span>
         ) : (
           <span className="quando">{tempoAtras(lead.ultimaMensagemEm ?? lead.criadoEm)}</span>
         )}
       </div>
-      <div className="sub">{q.procedimento ?? 'procedimento ?'}</div>
       {lead.alerta && <div className="alerta-linha">⚠ {ALERTA[lead.alerta] ?? lead.alerta}</div>}
       <div className="chips">
         {lead.etapa === 'fechado' && <span className="chip fechado">cirurgia fechada</span>}

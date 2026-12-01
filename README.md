@@ -4,6 +4,10 @@ Atendimento por WhatsApp com IA, funil de vendas e blog para clínica de cirurgi
 
 **Demo:** https://avalia.noctratech.com.br (token `demo-avalia`, já vem preenchido). Na tela "Simulador WhatsApp" dá para conversar como paciente.
 
+![Conversa no simulador, resposta barrada e funil](docs/avalia-demo.gif)
+
+Vídeo em MP4: [docs/avalia-demo.mp4](docs/avalia-demo.mp4) (25 s).
+
 ![Funil](docs/prints/1-funil.png)
 
 ## O problema
@@ -40,7 +44,7 @@ Decisões que valem a leitura:
 - **A saída do LLM é entrada não confiável.** Passa por zod na borda e depois pela `decidir` do domínio. Nada chega no paciente sem passar pelas duas.
 - **Fila no próprio Postgres (outbox).** A tarefa (responder, enviar, lembrar, mandar conversão) nasce na mesma transação do fato que a gerou, com chave única para ser idempotente. Falha volta com espera de 1, 2, 4 e 8 minutos; depois de 5 tentativas fica marcada para alguém olhar.
 - **Um relógio só.** Tudo que grava hora recebe `agora` de quem chamou, então os testes viajam no tempo (marcar avaliação, pular para 2h antes, conferir o lembrete).
-- **PGlite.** É o Postgres 17 em WASM: mesmo SQL e mesmas migrations do Postgres de produção, sem container para rodar teste e demo.
+- **PGlite nos testes, Postgres em produção.** PGlite é o Postgres 17 em WASM: mesmo SQL e mesmas migrations, sem container para rodar teste. Na demo pública tentei usar ele também e o container morreu por memória (474 MB só de banco); lá roda Postgres 17 num container de 256 MB.
 
 ## Rodar
 

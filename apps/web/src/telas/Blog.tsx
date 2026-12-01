@@ -223,14 +223,30 @@ const Editor = ({
         </div>
       )}
       {publicado ? (
-        <a
-          className="botao"
-          href={`/blog/${slugClinica}/${post.slug}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Abrir post publicado ↗
-        </a>
+        <div className="linha-acoes">
+          <a
+            className="botao"
+            href={`/blog/${slugClinica}/${post.slug}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Abrir post publicado ↗
+          </a>
+          <button
+            type="button"
+            className="botao"
+            disabled={ocupado}
+            title="O post sai do ar, volta a rascunho e precisa de nova revisão para publicar de novo"
+            onClick={() =>
+              rodar(
+                () => painel(`/posts/${post.id}/despublicar`, { method: 'POST' }),
+                'Saiu do ar. Corrija, revise e publique de novo.',
+              )
+            }
+          >
+            Tirar do ar para corrigir
+          </button>
+        </div>
       ) : (
         <>
           {alterado && (

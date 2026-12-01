@@ -61,7 +61,17 @@ const Painel = ({ sair }: { sair: () => void }) => {
             </div>
             <div>
               Avalia
-              <small>{clinica ? `${clinica.perfil.nome} · ${clinica.perfil.cidade}` : ' '}</small>
+              <small>
+                {clinica ? (
+                  <>
+                    {clinica.perfil.nome}
+                    <br />
+                    {clinica.perfil.cidade}
+                  </>
+                ) : (
+                  ' '
+                )}
+              </small>
             </div>
           </div>
           {TELAS.map((t) => (

@@ -88,6 +88,22 @@ export const enviarParaRevisao = async (
   return novo
 }
 
+/** Tira do ar para corrigir: volta a rascunho e precisa de nova revisão antes de publicar de novo. */
+export const despublicar = async (
+  deps: Deps,
+  clinicaId: string,
+  id: string,
+): Promise<PostLinha | undefined> => {
+  const post = await doPost(deps, clinicaId, id)
+  if (post?.estado !== 'publicado') return undefined
+  const [novo] = await deps.db
+    .update(posts)
+    .set({ estado: 'rascunho', revisadoPor: null, publicadoEm: null })
+    .where(eq(posts.id, id))
+    .returning()
+  return novo
+}
+
 export type ResultadoPublicacao =
   | { ok: true; post: PostLinha }
   | { ok: false; pendencias: readonly string[]; violacoes: readonly unknown[] }

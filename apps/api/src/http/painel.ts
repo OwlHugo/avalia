@@ -13,6 +13,7 @@ import { historicoDoLead, ocupadosDaClinica, registrarSaida } from '../atendimen
 import { clinicas, consultas, leads, STATUS_CONSULTA, tarefas } from '../banco/schema.ts'
 import {
   criarRascunhoComIa,
+  despublicar,
   editarPost,
   enviarParaRevisao,
   listarPosts,
@@ -266,6 +267,11 @@ export const rotasPainel = (deps: Deps) => {
     const res = await publicar(deps, c.get('clinica').id, c.req.param('id'), r.data)
     if (res === undefined) return c.json({ erro: 'post não encontrado' }, 404)
     return res.ok ? c.json(res.post) : c.json(res, 422)
+  })
+
+  app.post('/posts/:id/despublicar', async (c) => {
+    const post = await despublicar(deps, c.get('clinica').id, c.req.param('id'))
+    return post ? c.json(post) : c.json({ erro: 'post não encontrado ou não publicado' }, 404)
   })
 
   return app

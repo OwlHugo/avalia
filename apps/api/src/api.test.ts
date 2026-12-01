@@ -340,5 +340,30 @@ describe('painel e blog', () => {
     const html = await (await app.request(`/blog/clinica-exemplo/${post.slug}`)).text()
     expect(html).toContain('CRM MT 00000, RQE 0000')
     expect(html).toContain('<h2>')
+
+    // Corrigir post no ar: sai do ar, volta a rascunho e precisa de nova revisão.
+    expect(
+      (
+        await painel(app, `/posts/${post.id}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            titulo: 'Novo título',
+            resumo: 'Novo resumo',
+            corpo: 'Novo corpo do post.',
+          }),
+        })
+      ).status,
+    ).toBe(404)
+    const tirado = (await (
+      await painel(app, `/posts/${post.id}/despublicar`, { method: 'POST' })
+    ).json()) as { estado: string; revisadoPor: string | null }
+    expect(tirado).toMatchObject({ estado: 'rascunho', revisadoPor: null })
+    expect((await app.request(`/blog/clinica-exemplo/${post.slug}`)).status).toBe(404)
+    expect(
+      (await painel(app, `/posts/${post.id}/publicar`, { method: 'POST', body: medico })).status,
+    ).toBe(422)
+    expect((await painel(app, `/posts/${post.id}/despublicar`, { method: 'POST' })).status).toBe(
+      404,
+    )
   })
 })
