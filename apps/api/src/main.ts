@@ -1,5 +1,5 @@
 import { serve } from '@hono/node-server'
-import { abrirBanco } from './banco/conexao.ts'
+import { abrirBanco, zerarBanco } from './banco/conexao.ts'
 import { lerConfig } from './config.ts'
 import { conversoesFalsas, conversoesMeta } from './conversao/meta.ts'
 import { semearDemo, TOKEN_DEMO } from './demo.ts'
@@ -12,7 +12,7 @@ import { whatsappCloud, whatsappFalso } from './whatsapp/whatsapp.ts'
 
 const config = lerConfig(process.env)
 const demo = config.AVALIA_DEMO === '1'
-const db = await abrirBanco(config.DADOS_DIR)
+const db = await abrirBanco({ url: config.DATABASE_URL, pasta: config.DADOS_DIR })
 
 const llm =
   config.LLM_URL && config.LLM_MODELO
@@ -46,6 +46,8 @@ const deps: Deps = {
 }
 
 if (demo) {
+  // A demo é pública: cada reinício volta ao estado inicial.
+  await zerarBanco(db)
   await semearDemo(deps)
   console.log(`Demo: painel com o token "${TOKEN_DEMO}", blog em /blog/clinica-exemplo`)
 }

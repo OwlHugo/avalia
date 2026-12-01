@@ -5,7 +5,9 @@ const opcional = z.preprocess(vazioViraIndefinido, z.string().optional())
 
 const Esquema = z.object({
   PORTA: z.coerce.number().int().default(8787),
-  /** Pasta do banco. Sem ela, o banco fica em memória (some ao reiniciar). */
+  /** Postgres de produção. Sem ele, usa PGlite (em DADOS_DIR, ou em memória). */
+  DATABASE_URL: opcional,
+  /** Pasta do PGlite. Sem ela, o banco fica em memória (some ao reiniciar). */
   DADOS_DIR: opcional,
   /** Liga a clínica de exemplo, o simulador de WhatsApp e os adaptadores falsos. */
   AVALIA_DEMO: z.preprocess(vazioViraIndefinido, z.enum(['1', '0']).default('0')),
