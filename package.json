@@ -1,0 +1,33 @@
+{
+  "name": "avalia",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @avalia/api --filter @avalia/web dev",
+    "demo": "pnpm --filter @avalia/api demo",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json",
+    "arquitetura": "node scripts/arquitetura.ts",
+    "knip": "knip",
+    "test": "vitest run",
+    "test:cobertura": "vitest run --coverage.enabled",
+    "eval:sem-ia": "node --conditions=development evals/rodar.ts",
+    "eval": "node --conditions=development evals/rodar.ts --com-ia",
+    "build": "pnpm -r build",
+    "check": "pnpm lint && pnpm typecheck && pnpm arquitetura && pnpm knip && pnpm test:cobertura && pnpm eval:sem-ia && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "4.11.0",
+    "knip": "6.49.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

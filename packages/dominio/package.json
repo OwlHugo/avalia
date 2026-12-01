@@ -1,0 +1,13 @@
+{
+  "name": "@avalia/dominio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Regras puras do Avalia: funil, agenda, atendimento por IA, conformidade com a publicidade médica, conversões e blog.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

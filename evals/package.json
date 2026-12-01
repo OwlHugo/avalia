@@ -1,0 +1,10 @@
+{
+  "name": "@avalia/evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@avalia/api": "workspace:*",
+    "@avalia/dominio": "workspace:*"
+  }
+}
