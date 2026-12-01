@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Code, FileDown, Mail, Send, UsersRound } from 'luc
 import { type ReactNode, useMemo, useState } from 'react'
 import { Logo, marcarTexto } from '../marcacao.tsx'
 import { REGRA_CURTA } from '../textos.ts'
+import imagemPainel from './painel-funil.webp'
 import './inicio.css'
 
 const GITHUB = 'https://github.com/OwlHugo/avalia'
@@ -282,7 +283,7 @@ export const Inicio = () => (
       </div>
       <a className="print" href="/painel" aria-label="Abrir o painel">
         <img
-          src="/painel-funil.webp"
+          src={imagemPainel}
           alt="Funil da clínica de demonstração, com as conversas que esperam a equipe no topo"
           width={1440}
           height={900}
