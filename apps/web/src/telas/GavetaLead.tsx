@@ -1,15 +1,9 @@
-import { type Etapa, MOTIVOS_PERDA, type MotivoPerda, type Regra } from '@avalia/dominio'
+import { type Etapa, MOTIVOS_PERDA, type MotivoPerda } from '@avalia/dominio'
+import { X } from 'lucide-react'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { type Consulta, ErroApi, type Horario, type Lead, type Mensagem, painel } from '../api.ts'
-import {
-  ALERTA,
-  EXPLICACAO,
-  MOTIVO_PERDA,
-  NOME_ETAPA,
-  ORIGEM,
-  PRAZO,
-  REGRA_CURTA,
-} from '../textos.ts'
+import { Marcacao } from '../marcacao.tsx'
+import { ALERTA, MOTIVO_PERDA, NOME_ETAPA, ORIGEM, PRAZO } from '../textos.ts'
 import {
   formatarDataHora,
   formatarHora,
@@ -164,19 +158,29 @@ const Cabeca = ({ d, fechar }: { d: Detalhe; fechar: () => void }) => {
       <div className="linha">
         <div>
           <h2>{lead.nome ?? 'Sem nome'}</h2>
-          <div className="sub" style={{ color: 'var(--suave)' }}>
+          <div className="sub" style={{ color: 'var(--tinta-2)' }}>
             {telefoneLegivel(lead.telefone)} · {ORIGEM[lead.origem]} · {NOME_ETAPA[lead.etapa]}
             {lead.motivoPerda && ` (${MOTIVO_PERDA[lead.motivoPerda]})`}
           </div>
         </div>
-        <button type="button" className="botao pequeno" onClick={fechar} aria-label="Fechar">
-          Esc
+        <button
+          type="button"
+          className="botao pequeno fechar"
+          onClick={fechar}
+          aria-label="Fechar"
+          title="Fechar (Esc)"
+        >
+          <X size={16} />
         </button>
       </div>
       <div className="chips">
-        <span className="chip">{q.procedimento ?? 'procedimento ?'}</span>
-        <span className="chip">{q.prazo ? PRAZO[q.prazo] : 'prazo ?'}</span>
-        <span className="chip">{q.cidade ?? 'cidade ?'}</span>
+        <span className={q.procedimento ? 'chip' : 'chip falta'}>
+          {q.procedimento ?? 'procedimento a definir'}
+        </span>
+        <span className={q.prazo ? 'chip' : 'chip falta'}>
+          {q.prazo ? `opera em ${PRAZO[q.prazo]}` : 'prazo a definir'}
+        </span>
+        <span className={q.cidade ? 'chip' : 'chip falta'}>{q.cidade ?? 'cidade a definir'}</span>
         {lead.valorOrcamentoCentavos !== null && (
           <span className="chip">orçamento {formatarReais(lead.valorOrcamentoCentavos)}</span>
         )}
@@ -201,21 +205,11 @@ const Bolha = ({ m }: { m: Mensagem }) => {
   return (
     <>
       {m.detalhe?.respostaBarrada && (
-        <div className="barrada">
-          <strong>
-            Resposta da IA barrada
-            {m.detalhe.violacoes?.length
-              ? `: ${m.detalhe.violacoes.map((v) => REGRA_CURTA[v.regra as Regra] ?? v.regra).join(', ')}`
-              : ''}
-          </strong>
-          <s>{m.detalhe.respostaBarrada}</s>
-          {m.detalhe.violacoes?.[0] && (
-            <div style={{ marginTop: 6, color: 'var(--suave)' }}>
-              {EXPLICACAO[m.detalhe.violacoes[0].regra as Regra]}
-            </div>
-          )}
-          <small>Não enviada · {formatarHora(m.criadoEm)}</small>
-        </div>
+        <Marcacao
+          rascunho={m.detalhe.respostaBarrada}
+          regras={(m.detalhe.violacoes ?? []).map((v) => v.regra)}
+          motivo={ALERTA[m.detalhe.transferencia ?? '']}
+        />
       )}
       <div className={`bolha${saida ? ' saida' : ''}`}>
         {m.texto}

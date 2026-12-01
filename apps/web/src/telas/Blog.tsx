@@ -184,7 +184,7 @@ const Editor = ({
     <div className="bloco">
       <div className="linha-acoes" style={{ justifyContent: 'space-between' }}>
         <span className={`estado ${post.estado}`}>{NOME_ESTADO[post.estado]}</span>
-        <span style={{ color: 'var(--fraco)', fontSize: 12 }}>
+        <span style={{ color: 'var(--tinta-3)', fontSize: 12 }}>
           {minutosDeLeitura(corpo)} min de leitura
         </span>
       </div>
@@ -294,7 +294,7 @@ const Editor = ({
             </div>
           )}
           <fieldset className="bloco" style={{ margin: 0 }}>
-            <legend style={{ color: 'var(--suave)', fontSize: 12 }}>
+            <legend style={{ color: 'var(--tinta-2)', fontSize: 12 }}>
               Médico responsável (sai no rodapé do post)
             </legend>
             <div className="linha-acoes">
@@ -322,7 +322,7 @@ const Editor = ({
             </div>
           </fieldset>
           {!previa.ok && (
-            <p style={{ color: 'var(--suave)', fontSize: 13, margin: 0 }}>
+            <p style={{ color: 'var(--tinta-2)', fontSize: 13, margin: 0 }}>
               Falta para publicar: {previa.pendencias.join('; ')}.
             </p>
           )}

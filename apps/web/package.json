@@ -10,6 +10,9 @@
   },
   "dependencies": {
     "@avalia/dominio": "workspace:*",
+    "@fontsource-variable/familjen-grotesk": "5.3.0",
+    "@fontsource/caveat": "5.3.0",
+    "lucide-react": "1.85.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

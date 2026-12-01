@@ -2,11 +2,13 @@
 
 Atendimento por WhatsApp com IA, funil de vendas e blog para clínica de cirurgia plástica. A IA conversa com o paciente, descobre o que ele quer e oferece horário para a avaliação. O código confere tudo o que ela escreve antes de enviar, para não ferir a publicidade médica.
 
-**Demo:** https://avalia.noctratech.com.br (token `demo-avalia`, já vem preenchido). Na tela "Simulador WhatsApp" dá para conversar como paciente.
+**Demo:** https://avalia.noctratech.com.br. A página inicial tem um campo onde você escreve como se fosse a IA e vê a trava riscar o que não pode sair, enquanto digita. O painel fica em `/painel` (token `demo-avalia`, já vem preenchido); na tela "Simulador WhatsApp" dá para conversar como paciente.
 
-![Conversa no simulador, resposta barrada e funil](docs/avalia-demo.gif)
+![Página inicial: rascunho da IA com as frases proibidas riscadas](docs/prints/0-inicio.png)
 
-Vídeo em MP4: [docs/avalia-demo.mp4](docs/avalia-demo.mp4) (25 s).
+![Rascunho barrado, simulador e funil](docs/avalia-demo.gif)
+
+Vídeo em MP4: [docs/avalia-demo.mp4](docs/avalia-demo.mp4) (34 s).
 
 ![Funil](docs/prints/1-funil.png)
 
@@ -26,7 +28,9 @@ Clínica de estética vive de anúncio no Instagram. O lead chega no WhatsApp à
 - **Blog da clínica.** A IA escreve o rascunho a partir de uma pauta, alguém da equipe revisa e o post só publica com nome, CRM e RQE do médico responsável e com o texto limpo na mesma conferência da publicidade médica. A página pública sai em HTML pronto no servidor, para o Google ler.
 - **Formulário do site.** Endpoint público com limite por IP e campo isca para robô; o mesmo telefone vindo do anúncio e do WhatsApp vira um lead só.
 
-![Resposta barrada](docs/prints/3-lead-barrado.png)
+![Simulador: o rascunho barrado e o bastidor da decisão](docs/prints/2-simulador.png)
+
+![Resposta barrada vista pela equipe](docs/prints/3-lead-barrado.png)
 
 ## Como está organizado
 

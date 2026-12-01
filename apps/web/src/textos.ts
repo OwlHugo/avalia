@@ -1,4 +1,4 @@
-import { EXPLICACAO, NOME_ETAPA, type Regra } from '@avalia/dominio'
+import { NOME_ETAPA, type Regra } from '@avalia/dominio'
 
 export const ORIGEM: Record<string, string> = {
   whatsapp: 'WhatsApp',
@@ -11,8 +11,19 @@ export const ALERTA: Record<string, string> = {
   urgencia: 'Possível urgência',
   pos_operatorio: 'Dúvida de pós-operatório',
   pedido_do_paciente: 'Pediu para falar com alguém',
-  texto_reprovado: 'IA barrada pela publicidade médica',
+  texto_reprovado: 'A IA ia ferir a regra de publicidade médica do CFM',
   valor_nao_autorizado: 'IA tentou falar preço de cirurgia',
+  modelo_pediu: 'IA não soube responder',
+  reclamacao: 'Reclamação',
+}
+
+/** Versão curta do alerta, para caber numa linha do cartão. */
+export const ALERTA_CURTO: Record<string, string> = {
+  urgencia: 'Possível urgência',
+  pos_operatorio: 'Pós-operatório',
+  pedido_do_paciente: 'Pediu uma pessoa',
+  texto_reprovado: 'IA parou: regra do CFM',
+  valor_nao_autorizado: 'IA parou: preço de cirurgia',
   modelo_pediu: 'IA não soube responder',
   reclamacao: 'Reclamação',
 }
@@ -41,4 +52,4 @@ export const REGRA_CURTA: Record<Regra, string> = {
   conduta_medica: 'indicação médica',
 }
 
-export { EXPLICACAO, NOME_ETAPA }
+export { NOME_ETAPA }
